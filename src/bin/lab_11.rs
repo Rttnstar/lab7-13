@@ -1,5 +1,3 @@
-// Lab 11, task 1: Diffie-Hellman key exchange and a man-in-the-middle demo.
-
 fn mod_pow(mut base: u128, mut exponent: u128, modulus: u128) -> u128 {
     let mut result = 1;
     base %= modulus;
@@ -38,8 +36,6 @@ fn is_primitive_root(g: u128, q: u128) -> bool {
     if q < 3 || g == 0 || g >= q {
         return false;
     }
-
-    // g primitive root mod q iff g^((q-1)/r) != 1 for every prime factor r of q-1.
     prime_factors(q - 1)
         .iter()
         .all(|&factor| mod_pow(g, (q - 1) / factor, q) != 1)
@@ -69,8 +65,6 @@ fn main() {
     println!("Bob public   YB = {bob_public}");
     println!("Alice shared key = {alice_shared}");
     println!("Bob shared key   = {bob_shared}");
-
-    // Darth uses one private value for each side so Alice and Bob get different keys.
     let (darth_secret_for_alice, darth_secret_for_bob) = (3u128, 8u128);
     let darth_public_for_alice = mod_pow(alpha, darth_secret_for_alice, q);
     let darth_public_for_bob = mod_pow(alpha, darth_secret_for_bob, q);

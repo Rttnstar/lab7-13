@@ -19,7 +19,7 @@ fn read_num(prompt: &str, default: u128) -> u128 {
         if let Ok(value) = input.parse() {
             return value;
         }
-        println!("Бүхэл тоо оруулна уу.");
+        println!("Please enter a whole number.");
     }
 }
 
@@ -119,7 +119,6 @@ fn aes_encrypt(block: &[u8; 16], key: &[u8; 16]) -> [u8; 16] {
     let mut state = from_block(block);
     add_round_key(&mut state, &words, 0);
     for round in 1..=10 {
-        
         for row in &mut state {
             for byte in row {
                 *byte = sbox(*byte);
@@ -129,7 +128,6 @@ fn aes_encrypt(block: &[u8; 16], key: &[u8; 16]) -> [u8; 16] {
             state[row].rotate_left(row);
         }
         if round < 10 {
-            
             for col in 0..4 {
                 let a = [state[0][col], state[1][col], state[2][col], state[3][col]];
                 state[0][col] = mul(2, a[0]) ^ mul(3, a[1]) ^ a[2] ^ a[3];
@@ -192,7 +190,7 @@ fn parse_hex<const N: usize>(label: &str, default: &str) -> [u8; N] {
             }
             return out;
         }
-        println!("Буруу утга байна. Жишээ форматыг ашиглана уу.");
+        println!("Invalid value. Please check the example format.");
     }
 }
 
@@ -204,7 +202,7 @@ fn lcg() {
     println!("\n Linear Congruential Generator (LCG) ");
     let m = read_num("m modulus (> 0)", 32);
     if m == 0 {
-        println!("m нь 0-ээс их байна.");
+        println!("m must be greater than zero.");
         return;
     }
     let a = read_num("a multiplier (0 < a < m)", 7);
@@ -212,11 +210,11 @@ fn lcg() {
     let mut x = read_num("X0 seed (0 <= X0 < m)", 1);
     let count = read_num("How many values?", 10) as usize;
     if a == 0 || a >= m || c >= m || x >= m {
-        println!("Параметрүүд LCG-ийн хүрээний нөхцөл хангахгүй байна.");
+        println!("The parameters do not meet the LCG requirements.");
         return;
     }
     println!("X0 = {x}");
-    
+
     for i in 1..=count {
         x = (a * x + c) % m;
         println!("X{i} = {x}");
@@ -244,12 +242,12 @@ fn bbs() {
     let s = read_num("Seed s (0 < s < n)", 101355);
     let count = read_num("How many output bits?", 20) as usize;
     if !is_prime(p) || !is_prime(q) || p % 4 != 3 || q % 4 != 3 || p == q {
-        println!("p, q ялгаатай анхны тоо бөгөөд тус бүр 4-т хуваахад 3 үлдэгдэлтэй байх ёстой.");
+        println!("p and q must be distinct primes, and each must be 3 modulo 4.");
         return;
     }
     let n = p * q;
     if s == 0 || s >= n {
-        println!("Seed 0 < s < n нөхцөл хангахгүй байна.");
+        println!("The seed must satisfy 0 < s < n.");
         return;
     }
     let mut x = s * s % n;
@@ -268,7 +266,6 @@ fn bbs() {
 fn rc4(key: &[u8], input: &[u8]) -> Vec<u8> {
     let mut s: Vec<u8> = (0..=255).collect();
     let mut j = 0usize;
-    // KSA: түлхүүрээр S хүснэгтийг холих.
     for i in 0..256 {
         j = (j + s[i] as usize + key[i % key.len()] as usize) & 255;
         s.swap(i, j);
@@ -277,7 +274,6 @@ fn rc4(key: &[u8], input: &[u8]) -> Vec<u8> {
     input
         .iter()
         .map(|byte| {
-            // PRGA: keystream гаргаж оролтын байттай XOR хийнэ.
             i = (i + 1) & 255;
             j = (j + s[i] as usize) & 255;
             s.swap(i, j);
@@ -293,7 +289,7 @@ fn rc4_menu() {
     let mode = read_num("Choose", 1);
     let key = read_line("Key", "Key");
     if key.is_empty() {
-        println!("RC4 key хоосон байж болохгүй.");
+        println!("The RC4 key cannot be empty.");
         return;
     }
     if mode == 1 {
@@ -307,7 +303,7 @@ fn rc4_menu() {
             .filter(|c| !c.is_whitespace() && *c != ':')
             .collect();
         if clean.len() % 2 != 0 || !clean.bytes().all(|b| b.is_ascii_hexdigit()) {
-            println!("Ciphertext нь зөв hexadecimal байт мөр биш байна.");
+            println!("Ciphertext must be a valid hexadecimal byte string.");
             return;
         }
         let cipher: Vec<u8> = clean
@@ -318,12 +314,11 @@ fn rc4_menu() {
         let plain = rc4(key.as_bytes(), &cipher);
         println!("Plaintext: {}", String::from_utf8_lossy(&plain));
     } else {
-        println!("Сонголт 1 эсвэл 2 байна.");
+        println!("Choose 1 to encrypt or 2 to decrypt.");
     }
 }
 
 fn ede(input: &[u8; 16], k1: &[u8; 16], k2: &[u8; 16]) -> [u8; 16] {
-    // EDE(K1,K2,X) = E(K1, D(K2, E(K1,X))).
     let first = aes_encrypt(input, k1);
     let second = aes_decrypt(&first, k2);
     aes_encrypt(&second, k1)
@@ -347,7 +342,6 @@ fn x917() {
     let mut dt = parse_hex::<16>("Initial DT", "20261212000000000000000000000001");
     let count = read_num("Number of generated blocks", 4) as usize;
     for i in 1..=count {
-        // Эхлээд DT-г хувиргаад Ri, дараа нь дараагийн Vi-г гаргана.
         let encrypted_dt = ede(&dt, &k1, &k2);
         let r_input: [u8; 16] = std::array::from_fn(|j| v[j] ^ encrypted_dt[j]);
         let r = ede(&r_input, &k1, &k2);

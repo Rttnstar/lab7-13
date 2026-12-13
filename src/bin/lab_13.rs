@@ -1,12 +1,10 @@
-// Lab 13, task 3: elliptic-curve ElGamal over a small prime field.
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 struct Point {
     x: i64,
     y: i64,
 }
 
-type MaybePoint = Option<Point>; // None represents the point at infinity O.
+type MaybePoint = Option<Point>;
 
 fn modulo(value: i128, p: i64) -> i64 {
     value.rem_euclid(p as i128) as i64
@@ -96,8 +94,6 @@ fn main() {
 
     println!("Lab 13: elliptic curve ElGamal");
     println!("Curve: y^2 = x^3 + {a}x + {b} mod {p}");
-
-    // Show the curve's points, as in the handout's example program.
     let mut points = Vec::new();
     for x in 0..p {
         for y in 0..p {
@@ -112,8 +108,6 @@ fn main() {
     let two_g = multiply_point(g, 2, p, a);
     show("G", g);
     show("2G", two_g);
-
-    // Alice's public key Q=xG. Encrypt message point M using ephemeral k.
     let private_x = 7u64;
     let public_q = multiply_point(g, private_x, p, a);
     let message = two_g;

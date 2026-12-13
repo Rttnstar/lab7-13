@@ -4,8 +4,6 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
-// Lab 12, task 2: ElGamal encryption, including the requested examples.
-
 fn mod_pow(mut base: u128, mut exponent: u128, modulus: u128) -> u128 {
     let mut result = 1 % modulus;
     base %= modulus;
@@ -20,7 +18,6 @@ fn mod_pow(mut base: u128, mut exponent: u128, modulus: u128) -> u128 {
 }
 
 fn mod_inverse(value: u128, modulus: u128) -> u128 {
-    // Extended Euclid, using signed intermediates for the coefficients.
     let (mut old_r, mut r) = (value as i128, modulus as i128);
     let (mut old_s, mut s) = (1i128, 0i128);
     while r != 0 {
@@ -52,7 +49,6 @@ fn random_u64() -> u64 {
     {
         u64::from_le_bytes(bytes)
     } else {
-        // Fallback for systems without /dev/urandom; suitable only for this demo.
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap()
@@ -72,8 +68,6 @@ fn is_prime(n: u64) -> bool {
             return false;
         }
     }
-
-    // Deterministic Miller-Rabin bases for all 64-bit integers.
     let mut d = n - 1;
     let mut shifts = 0;
     while d % 2 == 0 {
@@ -105,7 +99,6 @@ fn is_prime(n: u64) -> bool {
 
 fn make_safe_prime() -> (u64, u64) {
     loop {
-        // q=2r+1; choosing prime r makes q-1 easy to factor for a primitive root test.
         let r = (random_u64() & ((1u64 << 63) - 1)) | (1u64 << 62) | 1;
         let q = 2 * r + 1;
         if is_prime(r) && is_prime(q) {
@@ -143,12 +136,8 @@ fn number_to_bytes(mut n: u128, width: usize) -> Vec<u8> {
 fn main() {
     println!("Lab 12: ElGamal");
     let (q, alpha, public_y) = (71u128, 7u128, 3u128);
-
-    // A1. Encrypt M=30 with k=2.
     let cipher1 = encrypt(30, public_y, alpha, q, 2);
     println!("\nA1: M=30, k=2 -> (C1,C2) = ({},{})", cipher1.0, cipher1.1);
-
-    // A2. Find k from C1=59, then find C2 for M=30.
     let k = (1..q)
         .find(|&candidate| mod_pow(alpha, candidate, q) == 59)
         .unwrap();
@@ -157,13 +146,9 @@ fn main() {
         "A2: C1=59 -> k={k}; ciphertext=({},{})",
         cipher2.0, cipher2.1
     );
-
-    // A3. Recover Bob's private key by exhaustive search and decrypt (47,10).
     let bob_x = (1..q).find(|&x| mod_pow(alpha, x, q) == public_y).unwrap();
     let recovered = decrypt((47, 10), bob_x, q);
     println!("A3: Bob private key X={bob_x}; decrypt (47,10) -> M={recovered}");
-
-    // A4. Reusing k reuses C1 and the shared multiplier, exposing the message ratio.
     let reused_c2 = 52u128;
     let message2 = 30 * reused_c2 % q * mod_inverse(cipher1.1, q) % q;
     println!("A4: reused k; M2 = M1*C2'/C2 mod q = {message2}");
@@ -174,8 +159,6 @@ fn main() {
     let private_x = random_secret(large_q);
     let large_y = mod_pow(large_alpha as u128, private_x as u128, large_q as u128);
     println!("q={large_q}, alpha={large_alpha}, private X={private_x}, public Y={large_y}");
-
-    // Six-byte blocks are safely smaller than the generated 64-bit prime.
     let text = b"MUST SICT";
     let mut recovered_text = Vec::new();
     println!("Encrypt/decrypt text: MUST SICT");
@@ -202,8 +185,6 @@ fn main() {
         "Recovered text: {}",
         String::from_utf8_lossy(&recovered_text)
     );
-
-    // ElGamal is multiplicatively homomorphic: multiplying two ciphertexts multiplies messages.
     let m1 = 30u128;
     let m2 = 5u128;
     let c1 = encrypt(
