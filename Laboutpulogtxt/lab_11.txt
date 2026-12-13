@@ -1,0 +1,20 @@
+Lab 11: Diffie-Hellman and MITM demonstration
+q=71, alpha=7
+Prime factors of q-1: [2, 5, 7]
+alpha is primitive: true
+7^35 mod 71 = 70
+7^14 mod 71 = 54
+7^10 mod 71 = 45
+
+Normal exchange:
+Alice public YA = 51
+Bob public   YB = 4
+Alice shared key = 30
+Bob shared key   = 30
+
+Man-in-the-middle exchange:
+Darth XD1=3 -> YD1 = 59
+Darth XD2=8 -> YD2 = 27
+Alice-Darth shared key K2 = 23
+Bob-Darth shared key   K1 = 3
+Alice and Bob do not detect this from the exchanged values alone.

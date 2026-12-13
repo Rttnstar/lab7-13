@@ -1,0 +1,20 @@
+
+Task 1: RSA key generation, encryption, and decryption
+Prime p [17]: Prime q [11]: Public exponent e [7]: Message M (< n) [88]: n=pq=187
+phi(n)=160
+Public key (e,n)=(7,187)
+Private key (d,n)=(23,187)
+Ciphertext C=M^e mod n=11
+Decrypted M=C^d mod n=88
+
+Task 2: fast modular exponentiation
+Base a [7]: Exponent b [560]: Modulus n [561]: 7^560 mod 561 = 1
+
+Task 3: textbook problems 9.2, 9.3, and 9.4
+9.2(a): p=3, q=7, n=21, phi=12, e=5, d=5, M=10, C=19, decrypted=10
+9.2(b): p=5, q=13, n=65, phi=48, e=5, d=29, M=8, C=8, decrypted=8
+9.2(c): p=7, q=17, n=119, phi=96, e=11, d=35, M=11, C=114, decrypted=11
+9.2(d): p=7, q=13, n=91, phi=72, e=11, d=59, M=2, C=46, decrypted=2
+9.2(e): p=17, q=23, n=391, phi=352, e=9, d=313, M=7, C=61, decrypted=7
+9.3: factor n=77 as 7*11; phi=60; d=37; M=20^37 mod 77 = 48
+9.4: p=43, q=67, phi=2772, e=65, d=725; private key (d,n)=(725,2881)

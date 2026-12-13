@@ -1,0 +1,20 @@
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 
+ Linear Congruential Generator (LCG) 
+m modulus (> 0) [32]: a multiplier (0 < a < m) [7]: c increment (0 <= c < m) [0]: X0 seed (0 <= X0 < m) [1]: How many values? [10]: X0 = 1
+X1 = 7
+X2 = 17
+X3 = 23
+X4 = 1
+X5 = 7
+X6 = 17
+X7 = 23
+X8 = 1
+X9 = 7
+X10 = 17
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 

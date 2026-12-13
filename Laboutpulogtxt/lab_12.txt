@@ -1,0 +1,14 @@
+Lab 12: ElGamal
+
+A1: M=30, k=2 -> (C1,C2) = (49,57)
+A2: C1=59 -> k=3; ciphertext=(59,29)
+A3: Bob private key X=26; decrypt (47,10) -> M=45
+A4: reused k; M2 = M1*C2'/C2 mod q = 61
+
+Generate a 64-bit safe prime and a primitive root (Miller-Rabin):
+q=17459567495911682423, alpha=5, private X=5750127867471469995, public Y=13654989482900992841
+Encrypt/decrypt text: MUST SICT
+Block 1: M=85028865581139, C=(3105445052512376377,1722463508578576294), decrypted=85028865581139
+Block 2: M=4801364, C=(4580832373423676241,11357867701634162863), decrypted=4801364
+Recovered text: MUST SICT
+Homomorphic check: decrypt(C1*C2)=150, M1*M2 mod q=150

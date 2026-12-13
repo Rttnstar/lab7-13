@@ -1,0 +1,14 @@
+Lab 13: elliptic curve ElGamal
+Curve: y^2 = x^3 + 1x + 1 mod 23
+Curve points (27 plus O): [Point { x: 0, y: 1 }, Point { x: 0, y: 22 }, Point { x: 1, y: 7 }, Point { x: 1, y: 16 }, Point { x: 3, y: 10 }, Point { x: 3, y: 13 }, Point { x: 4, y: 0 }, Point { x: 5, y: 4 }, Point { x: 5, y: 19 }, Point { x: 6, y: 4 }, Point { x: 6, y: 19 }, Point { x: 7, y: 11 }, Point { x: 7, y: 12 }, Point { x: 9, y: 7 }, Point { x: 9, y: 16 }, Point { x: 11, y: 3 }, Point { x: 11, y: 20 }, Point { x: 12, y: 4 }, Point { x: 12, y: 19 }, Point { x: 13, y: 7 }, Point { x: 13, y: 16 }, Point { x: 17, y: 3 }, Point { x: 17, y: 20 }, Point { x: 18, y: 3 }, Point { x: 18, y: 20 }, Point { x: 19, y: 5 }, Point { x: 19, y: 18 }]
+G=(3, 10)
+2G=(7, 12)
+
+ECC ElGamal:
+x=7
+Alice public key Q=xG=(11, 3)
+Message point M=(7, 12)
+Ephemeral k=3
+Cipher C1=kG=(19, 5)
+Cipher C2=M+kQ=(9, 7)
+Decrypted M=C2-xC1=(7, 12)

@@ -1,0 +1,31 @@
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 
+ Blum, Blum, Shub (BBS) 
+Prime p (p mod 4 = 3) [383]: Prime q (q mod 4 = 3) [503]: Seed s (0 < s < n) [101355]: How many output bits? [20]: n = 383 * 503 = 192649; X0 = s^2 mod n = 20749
+X1 = 143135, B1 = 1
+X2 = 177671, B2 = 1
+X3 = 97048, B3 = 0
+X4 = 89992, B4 = 0
+X5 = 174051, B5 = 1
+X6 = 80649, B6 = 1
+X7 = 45663, B7 = 1
+X8 = 69442, B8 = 0
+X9 = 186894, B9 = 0
+X10 = 177046, B10 = 0
+X11 = 137922, B11 = 0
+X12 = 123175, B12 = 1
+X13 = 8630, B13 = 0
+X14 = 114386, B14 = 0
+X15 = 14863, B15 = 1
+X16 = 133015, B16 = 1
+X17 = 106065, B17 = 1
+X18 = 45870, B18 = 0
+X19 = 137171, B19 = 1
+X20 = 48060, B20 = 0
+Output bitstream: 11001110000100111010
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 

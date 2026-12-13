@@ -1,0 +1,11 @@
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 
+ RC4 stream cipher 
+1) Encrypt plaintext, 2) Decrypt hex ciphertext
+Choose [1]: Key [Key]: Plaintext [Plaintext]: Ciphertext (hex): BBF316E8D940AF0AD3
+
+ Cryptography Lab 10 
+1) LCG   2) BBS   3) RC4   4) ANSI X9.17 (AES EDE)   0) Exit
+Choose [1]: 
