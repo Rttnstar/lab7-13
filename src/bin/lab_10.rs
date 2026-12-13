@@ -2,7 +2,6 @@ use std::io::{self, Write};
 
 type State = [[u8; 4]; 4];
 
-// Хоосон мөр өгвөл жишээний утгыг ашиглана.
 fn read_line(prompt: &str, default: &str) -> String {
     print!("{prompt} [{default}]: ");
     let _ = io::stdout().flush();
@@ -40,7 +39,6 @@ fn mul(mut a: u8, mut b: u8) -> u8 {
     out
 }
 
-// AES-ийн S-box-ийг GF(2^8) дээрх урвуу болон affine хувиргалтаар олно.
 fn sbox(x: u8) -> u8 {
     let mut inv = 0;
     if x != 0 {
@@ -65,7 +63,6 @@ fn make_inverse_sbox() -> [u8; 256] {
     table
 }
 
-// AES state-г оролтын байтуудаас баганаар байгуулна.
 fn from_block(block: &[u8; 16]) -> State {
     let mut state = [[0; 4]; 4];
     for row in 0..4 {
@@ -109,7 +106,6 @@ fn expand_key(key: &[u8; 16]) -> [[u8; 4]; 44] {
     words
 }
 
-// Тухайн round-ийн 16 байтыг түлхүүрийн байтуудтай XOR хийнэ.
 fn add_round_key(state: &mut State, words: &[[u8; 4]; 44], round: usize) {
     for col in 0..4 {
         for row in 0..4 {
@@ -123,7 +119,7 @@ fn aes_encrypt(block: &[u8; 16], key: &[u8; 16]) -> [u8; 16] {
     let mut state = from_block(block);
     add_round_key(&mut state, &words, 0);
     for round in 1..=10 {
-        // SubBytes, дараа нь ShiftRows.
+        
         for row in &mut state {
             for byte in row {
                 *byte = sbox(*byte);
@@ -133,7 +129,7 @@ fn aes_encrypt(block: &[u8; 16], key: &[u8; 16]) -> [u8; 16] {
             state[row].rotate_left(row);
         }
         if round < 10 {
-            // Сүүлийн round-д MixColumns байхгүй.
+            
             for col in 0..4 {
                 let a = [state[0][col], state[1][col], state[2][col], state[3][col]];
                 state[0][col] = mul(2, a[0]) ^ mul(3, a[1]) ^ a[2] ^ a[3];
@@ -220,7 +216,7 @@ fn lcg() {
         return;
     }
     println!("X0 = {x}");
-    // Өмнөх утгаар дараагийн гишүүнийг тооцно.
+    
     for i in 1..=count {
         x = (a * x + c) % m;
         println!("X{i} = {x}");
@@ -259,7 +255,7 @@ fn bbs() {
     let mut x = s * s % n;
     println!("n = {p} * {q} = {n}; X0 = s^2 mod n = {x}");
     let mut bits = String::new();
-    // BBS-ийн гаралт нь дараалал бүрийн хамгийн бага бит.
+
     for i in 1..=count {
         x = x * x % n;
         let bit = x & 1;
