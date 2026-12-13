@@ -1,0 +1,28 @@
+[package]
+name = "crypto_labs"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "lab_7_8"
+path = "src/bin/lab_7_8.rs"
+
+[[bin]]
+name = "lab_9"
+path = "src/bin/lab_9.rs"
+
+[[bin]]
+name = "lab_10"
+path = "src/bin/lab_10.rs"
+
+[[bin]]
+name = "lab_11"
+path = "src/bin/lab_11.rs"
+
+[[bin]]
+name = "lab_12"
+path = "src/bin/lab_12.rs"
+
+[[bin]]
+name = "lab_13"
+path = "src/bin/lab_13.rs"
